@@ -7,6 +7,8 @@ import com.pokeverse.pokeverse.entity.Provider;
 import com.pokeverse.pokeverse.service.ProviderService;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -73,7 +75,8 @@ public class ProviderPageController {
             @Valid @ModelAttribute("form") ProviderCreateRequest form,
             BindingResult result,
             Model model,
-            HttpServletResponse response) {
+            HttpServletResponse response,
+            HttpServletRequest request) {
 
         if (result.hasErrors()) {
             response.setStatus(HttpStatus.BAD_REQUEST.value());
@@ -84,7 +87,18 @@ public class ProviderPageController {
         } else {
             try {
                 Provider provider = service.create(form);
-                return "redirect:/seller/profile/" + provider.getId();
+
+                HttpSession oldSession = request.getSession(false);
+
+                if (oldSession != null) {
+                    oldSession.invalidate();
+                }
+
+                HttpSession session = request.getSession(true);
+                session.setAttribute("providerId", provider.getId());
+                session.setMaxInactiveInterval(30 * 60);
+
+            return "redirect:/seller/profile/" + provider.getId();
             } catch (ResponseStatusException exception) {
                 response.setStatus(exception.getStatusCode().value());
                 model.addAttribute("error", exception.getReason());
@@ -148,24 +162,37 @@ public class ProviderPageController {
 
     @PostMapping("/seller/profile/{providerId}/delete")
     public String deleteProfile(
-            @PathVariable Long providerId,
-            Model model,
-            HttpServletResponse response,
-            RedirectAttributes redirectAttributes) {
+        @PathVariable Long providerId,
+        Model model,
+        HttpServletResponse response,
+        RedirectAttributes redirectAttributes,
+        HttpServletRequest request) {
 
-        try {
-            service.delete(providerId);
-            redirectAttributes.addFlashAttribute("notice", "Seller profile removed.");
-            return "redirect:/seller/profile/new";
-        } catch (ResponseStatusException exception) {
-            if (exception.getStatusCode().value() == HttpStatus.CONFLICT.value()) {
-                redirectAttributes.addFlashAttribute("deleteError", exception.getReason());
-                return "redirect:/seller/profile/" + providerId;
-            }
+    try {
+        service.delete(providerId);
 
-            return missingProfile(providerId, model, response, exception);
+        HttpSession session = request.getSession(false);
+
+        if (session != null) {
+            session.invalidate();
         }
+
+        redirectAttributes.addFlashAttribute(
+                "notice", "Seller profile removed.");
+
+        return "redirect:/seller/profile/new";
+
+    } catch (ResponseStatusException exception) {
+        if (exception.getStatusCode().value() == HttpStatus.CONFLICT.value()) {
+            redirectAttributes.addFlashAttribute(
+                    "deleteError", exception.getReason());
+
+            return "redirect:/seller/profile/" + providerId;
+        }
+
+        return missingProfile(providerId, model, response, exception);
     }
+}
 
     @GetMapping("/seller/profile/{providerId}/listings")
     public String listings(

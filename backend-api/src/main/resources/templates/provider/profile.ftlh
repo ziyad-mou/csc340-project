@@ -11,6 +11,9 @@
     <main class="seller-main" id="content">
         <div class="page-heading">
             <h1>Seller profile</h1>
+            <form method="post" action="/seller/logout">
+                <button type="submit" class="secondary">Log out</button>
+            </form>
         </div>
 
         <section class="panel" aria-label="Shop information">
