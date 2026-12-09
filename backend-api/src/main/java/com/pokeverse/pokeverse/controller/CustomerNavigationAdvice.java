@@ -10,7 +10,8 @@ import jakarta.servlet.http.HttpSession;
 @ControllerAdvice(assignableTypes = {
     CustomerPageController.class,
     CustomerCartController.class,
-    CustomerLoginController.class
+    CustomerLoginController.class,
+    CustomerProfilePageController.class
 })
 public class CustomerNavigationAdvice {
 

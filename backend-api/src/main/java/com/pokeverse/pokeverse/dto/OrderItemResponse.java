@@ -10,20 +10,24 @@ public record OrderItemResponse(
         Long cardListingId,
         Integer quantity,
         BigDecimal unitPrice,
-        BigDecimal subtotal
+        BigDecimal subtotal,
+        String cardName
 ) {
 
     public static OrderItemResponse from(OrderItem item) {
 
         BigDecimal subtotal = item.getUnitPrice()
-                .multiply(BigDecimal.valueOf(item.getQuantity()));
+                .multiply(
+                        BigDecimal.valueOf(item.getQuantity())
+                );
 
         return new OrderItemResponse(
                 item.getId(),
                 item.getCardListing().getId(),
                 item.getQuantity(),
                 item.getUnitPrice(),
-                subtotal
+                subtotal,
+                item.getCardListing().getName()
         );
     }
 }

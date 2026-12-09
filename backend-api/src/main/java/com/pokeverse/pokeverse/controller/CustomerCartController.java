@@ -1,4 +1,3 @@
-
 package com.pokeverse.pokeverse.controller;
 
 import java.math.BigDecimal;
@@ -26,20 +25,22 @@ public class CustomerCartController {
         this.cartService = cartService;
     }
 
-    // Display the customer's shopping cart
+    // DISPLAY CUSTOMER CART
     @GetMapping
     public String showCart(
             @SessionAttribute(
-                name = "customerId",
-                required = false
+                    name = "customerId",
+                    required = false
             ) Long customerId,
             Model model,
             RedirectAttributes redirectAttributes) {
 
         if (customerId == null) {
             redirectAttributes.addFlashAttribute(
-                    "error", "Please log in to view your cart."
+                    "error",
+                    "Please log in to view your cart."
             );
+
             return "redirect:/customer/search";
         }
 
@@ -49,11 +50,15 @@ public class CustomerCartController {
         BigDecimal subtotal = BigDecimal.ZERO;
 
         for (CartItem item : cartItems) {
-            BigDecimal price = item.getCardListing().getPrice();
+
+            BigDecimal price =
+                    item.getCardListing().getPrice();
 
             subtotal = subtotal.add(
                     price.multiply(
-                            BigDecimal.valueOf(item.getQuantity())
+                            BigDecimal.valueOf(
+                                    item.getQuantity()
+                            )
                     )
             );
         }
@@ -64,110 +69,138 @@ public class CustomerCartController {
         return "customer/cart";
     }
 
-    // Add a Pokémon card to the cart
+    // ADD CARD TO CART
     @PostMapping("/add")
     public String addToCart(
             @SessionAttribute(
-                name = "customerId",
-                required = false
+                    name = "customerId",
+                    required = false
             ) Long customerId,
             @RequestParam Long cardListingId,
             @RequestParam(defaultValue = "1") int quantity,
             RedirectAttributes redirectAttributes) {
 
         if (customerId == null) {
+
             redirectAttributes.addFlashAttribute(
-                    "error", "Please log in before adding cards."
+                    "error",
+                    "Please log in before adding cards."
             );
+
             return "redirect:/customer/search";
         }
 
         try {
+
+            // Save selected card to customer's cart
             cartService.addToCart(
-                    customerId, cardListingId, quantity
+                    customerId,
+                    cardListingId,
+                    quantity
             );
 
+            // Display success message on Shop Cards
             redirectAttributes.addFlashAttribute(
-                    "success", "Card added to cart!"
+                    "success",
+                    "Card added to cart! You can continue shopping."
             );
 
-            return "redirect:/customer/cart";
+            // STAY ON SHOP CARDS
+            return "redirect:/customer/search";
 
         } catch (IllegalArgumentException exception) {
 
             redirectAttributes.addFlashAttribute(
-                    "error", exception.getMessage()
+                    "error",
+                    exception.getMessage()
             );
 
             return "redirect:/customer/search";
         }
     }
 
-    // Update the quantity of a cart item
+    // UPDATE CART ITEM QUANTITY
     @PostMapping("/update")
     public String updateQuantity(
             @SessionAttribute(
-                name = "customerId",
-                required = false
+                    name = "customerId",
+                    required = false
             ) Long customerId,
             @RequestParam Long cartItemId,
             @RequestParam int quantity,
             RedirectAttributes redirectAttributes) {
 
         if (customerId == null) {
+
             redirectAttributes.addFlashAttribute(
-                    "error", "Please log in first."
+                    "error",
+                    "Please log in first."
             );
+
             return "redirect:/customer/search";
         }
 
         try {
+
             cartService.updateQuantity(
-                    customerId, cartItemId, quantity
+                    customerId,
+                    cartItemId,
+                    quantity
             );
 
             redirectAttributes.addFlashAttribute(
-                    "success", "Cart updated!"
+                    "success",
+                    "Cart updated!"
             );
 
         } catch (IllegalArgumentException exception) {
 
             redirectAttributes.addFlashAttribute(
-                    "error", exception.getMessage()
+                    "error",
+                    exception.getMessage()
             );
         }
 
         return "redirect:/customer/cart";
     }
 
-    // Remove a Pokémon card from the cart
+    // REMOVE ITEM FROM CART
     @PostMapping("/remove")
     public String removeItem(
             @SessionAttribute(
-                name = "customerId",
-                required = false
+                    name = "customerId",
+                    required = false
             ) Long customerId,
             @RequestParam Long cartItemId,
             RedirectAttributes redirectAttributes) {
 
         if (customerId == null) {
+
             redirectAttributes.addFlashAttribute(
-                    "error", "Please log in first."
+                    "error",
+                    "Please log in first."
             );
+
             return "redirect:/customer/search";
         }
 
         try {
-            cartService.removeItem(customerId, cartItemId);
+
+            cartService.removeItem(
+                    customerId,
+                    cartItemId
+            );
 
             redirectAttributes.addFlashAttribute(
-                    "success", "Card removed from cart."
+                    "success",
+                    "Card removed from cart."
             );
 
         } catch (IllegalArgumentException exception) {
 
             redirectAttributes.addFlashAttribute(
-                    "error", exception.getMessage()
+                    "error",
+                    exception.getMessage()
             );
         }
 
