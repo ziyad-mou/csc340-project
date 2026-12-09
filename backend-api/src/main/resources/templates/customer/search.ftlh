@@ -92,7 +92,8 @@
 
         <#if loggedIn?? && loggedIn>
 
-            <form action="/customer/logout"
+            <a href="/customer/profile" class="login-btn">Account</a>
+        <form action="/customer/logout"
                   method="post">
 
                 <button type="submit"

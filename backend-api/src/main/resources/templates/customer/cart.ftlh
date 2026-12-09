@@ -119,6 +119,7 @@
          <#if loggedIn>
 
         <!-- Customer is logged in -->
+        <a href="/customer/profile" class="login-btn">Account</a>
         <form action="/customer/logout" method="post">
             <button type="submit"
                     class="login-btn logout-btn">
