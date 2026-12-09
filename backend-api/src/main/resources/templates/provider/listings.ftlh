@@ -1,3 +1,4 @@
+<#ftl output_format="HTML" auto_esc=true>
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,13 +12,27 @@
     <main class="seller-main" id="content">
         <div class="page-heading">
             <h1>Seller inventory</h1>
-            <a class="action-link" href="/seller/profile/${providerId?c}">
-                Back to seller profile
-            </a>
-            <a class="button" href="/seller/profile/${providerId?c}/listings/new">
-                New listing
-            </a>        
+
+            <div class="button-row">
+                <a class="button secondary"
+                   href="/seller/profile/${providerId?c}">
+                    Back to seller profile
+                </a>
+
+                <a class="button"
+                   href="/seller/profile/${providerId?c}/listings/new">
+                    New listing
+                </a>
+            </div>
         </div>
+
+        <#if notice??>
+            <p id="notice" role="status">${notice}</p>
+        </#if>
+
+        <#if error??>
+            <p role="alert">${error}</p>
+        </#if>
 
         <section class="panel" aria-label="Pack listings">
             <#if listings?has_content>
@@ -30,13 +45,16 @@
                                 <th scope="col">Price</th>
                                 <th scope="col">Stock</th>
                                 <th scope="col">Availability</th>
+                                <th scope="col">Actions</th>
                             </tr>
                         </thead>
+
                         <tbody>
                             <#list listings as listing>
                                 <tr>
                                     <td>${listing.name!""}</td>
                                     <td>${listing.description!""}</td>
+
                                     <td>
                                         <#if listing.price??>
                                             ${listing.price?string.currency}
@@ -44,15 +62,37 @@
                                             —
                                         </#if>
                                     </td>
+
                                     <td>${listing.stock!"—"}</td>
+
                                     <td>
                                         <#if !(listing.stock??)>
                                             Unknown
                                         <#elseif listing.stock gt 0>
-                                            In stock
+                                            <span class="badge">
+                                                In stock
+                                            </span>
                                         <#else>
-                                            Out of stock
+                                            <span class="badge out">
+                                                Out of stock
+                                            </span>
                                         </#if>
+                                    </td>
+
+                                    <td>
+                                        <a class="button secondary"
+                                           href="/seller/profile/${providerId?c}/listings/${listing.id?c}/edit">
+                                            Edit
+                                        </a>
+
+                                        <form method="post"
+                                              action="/seller/profile/${providerId?c}/listings/${listing.id?c}/delete"
+                                              onsubmit="return confirm('Remove this pack listing?')">
+                                            <button type="submit"
+                                                    class="danger">
+                                                Remove
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
                             </#list>
