@@ -4,344 +4,550 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Orders | PokeVerse</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" type="image/png" href="/images/poke.png">
+    <title>My Orders | PokeVerse</title>
+    <link rel="icon" href="/images/poke.png">
     <link rel="stylesheet" href="/css/base.css">
 
     <style>
-        body {
+        /* PAGE */
+        body.orders-page {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: #f7f8fc;
+            background: #f6f7fb;
+            color: #111827;
         }
 
-        .navbar nav a[aria-current="page"] {
+        /* NAVIGATION */
+        .orders-page .navbar {
+            min-height: 70px;
+            padding: 8px 6%;
+        }
+
+        .orders-page .logo img {
+            height: 52px;
+            width: auto;
+        }
+
+        .orders-page .navbar nav {
+            gap: 26px;
+        }
+
+        .orders-page .navbar nav a {
+            font-size: 15px;
+        }
+
+        .orders-page .navbar nav a[aria-current="page"] {
             color: #e63946;
         }
 
-        .nav-buttons form {
+        .orders-page .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .orders-page .nav-buttons form {
             margin: 0;
         }
 
-        .nav-buttons button {
+        .orders-page .login-btn {
+            padding: 10px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-family: inherit;
             cursor: pointer;
         }
 
-        .history-page {
+        /* MAIN */
+        .orders-page main.orders-main {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1320px;
             margin: 0 auto;
-            padding: 65px 28px 90px;
+            padding: 42px 28px 80px;
             flex: 1;
             text-align: left;
         }
 
-        .history-heading {
+        /* PAGE HEADING */
+        .orders-heading {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 24px;
-            margin-bottom: 38px;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-bottom: 32px;
         }
 
-        .eyebrow {
+        .orders-eyebrow {
+            margin: 0 0 10px;
             color: #e63946;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 800;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
+            letter-spacing: 1.8px;
         }
 
-        .history-heading h1 {
-            font-size: clamp(34px, 4vw, 46px);
+        .orders-heading h1 {
             margin: 0 0 12px;
             color: #111827;
+            font-size: clamp(30px, 3vw, 40px);
+            line-height: 1.2;
         }
 
-        .history-description {
-            font-size: 17px;
-            color: #6b7280;
-            line-height: 1.6;
+        .orders-description {
             margin: 0;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
         }
 
+        /* ORDER COUNT */
         .order-count {
+            min-width: 145px;
+            padding: 15px 24px;
             background: white;
             border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            padding: 18px 32px;
+            border-radius: 13px;
             text-align: center;
-            min-width: 145px;
         }
 
         .order-count strong {
             display: block;
-            font-size: 32px;
             color: #111827;
+            font-size: 29px;
         }
 
         .order-count span {
             display: block;
-            font-size: 13px;
-            color: #6b7280;
+            color: #64748b;
+            font-size: 12px;
         }
 
-        .empty-state {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 20px;
-            box-shadow: 0 12px 35px rgba(0,0,0,0.04);
-            padding: 75px 25px;
-            text-align: center;
-        }
-
-        .empty-icon {
-            width: 92px;
-            height: 92px;
-            background: #fff1f2;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-            color: #e63946;
-        }
-
-        .empty-state h2 {
-            color: #111827;
-            font-size: 27px;
-            margin: 0 0 14px;
-        }
-
-        .empty-state p {
-            max-width: 430px;
-            margin: 0 auto;
-            color: #6b7280;
-            line-height: 1.8;
-            font-size: 16px;
-        }
-
-        .empty-actions {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 30px;
-        }
-
-        .primary-btn,
-        .secondary-btn {
-            display: inline-block;
-            padding: 14px 26px;
-            border-radius: 9px;
-            font-size: 15px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .primary-btn {
-            background: #e63946;
-            color: white;
-        }
-
-        .primary-btn:hover {
-            background: #c92f3b;
-        }
-
-        .secondary-btn {
-            background: white;
-            color: #374151;
-            border: 1px solid #d1d5db;
-        }
-
-        .secondary-btn:hover {
-            background: #f3f4f6;
+        /* ORDER CARDS */
+        .orders-list {
+            display: grid;
+            gap: 18px;
         }
 
         .order-card {
             background: white;
             border: 1px solid #e5e7eb;
-            border-radius: 16px;
-            padding: 28px;
-            margin-bottom: 22px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(15,23,42,0.04);
         }
 
-        .order-top,
-        .order-bottom {
+        .order-top {
             display: flex;
+            align-items: flex-start;
             justify-content: space-between;
-            align-items: center;
-            gap: 16px;
             flex-wrap: wrap;
+            gap: 18px;
+            padding: 24px 28px 20px;
+        }
+
+        .order-label {
+            margin: 0 0 8px;
+            color: #e63946;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
         }
 
         .order-top h2 {
-            font-size: 23px;
+            margin: 0 0 7px;
             color: #111827;
-            margin: 0 0 8px;
+            font-size: 22px;
         }
 
         .order-date {
-            color: #6b7280;
-            font-size: 14px;
             margin: 0;
-        }
-
-        .status {
-            padding: 8px 16px;
-            border-radius: 30px;
-            background: #f3f4f6;
-            color: #374151;
+            color: #64748b;
             font-size: 13px;
-            font-weight: bold;
         }
 
-        .order-bottom {
-            border-top: 1px solid #e5e7eb;
-            padding-top: 22px;
-            margin-top: 22px;
+        /* TOP RIGHT: STATUS + ONE REVIEW BUTTON */
+        .order-top-actions {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .order-status {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 8px 13px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* SINGLE REVIEW CONTROL */
+        .review-picker {
+            position: relative;
+        }
+
+        .review-picker > summary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 36px;
+            padding: 8px 15px;
+            border: 1px solid #e5c5c9;
+            border-radius: 8px;
+            background: white;
+            color: #d83242;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+
+        .review-picker > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .review-picker > summary:hover,
+        .review-picker[open] > summary {
+            background: #fff1f2;
+            border-color: #e63946;
+        }
+
+        .review-picker > summary:focus-visible {
+            outline: 3px solid #fda4af;
+            outline-offset: 2px;
+        }
+
+        .review-star {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        /* COMPACT REVIEW MENU */
+        .review-picker-panel {
+            position: absolute;
+            top: calc(100% + 9px);
+            right: 0;
+            z-index: 20;
+            width: 340px;
+            max-width: calc(100vw - 40px);
+            padding: 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 12px 32px rgba(15,23,42,0.13);
+        }
+
+        .review-picker-title {
+            margin: 0 0 10px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .review-choice {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-top: 1px solid #edf0f4;
+        }
+
+        .review-choice-name {
+            min-width: 0;
+            color: #111827;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .review-choice a {
+            flex-shrink: 0;
+            padding: 7px 12px;
+            border-radius: 7px;
+            background: #e63946;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .review-choice a:hover {
+            background: #c92f3b;
+            color: white;
+        }
+
+        /* ORDER OVERVIEW */
+        .order-overview {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 0 28px;
+            padding: 18px 0;
+            border-top: 1px solid #edf0f4;
+        }
+
+        .overview-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .overview-value {
+            display: block;
+            color: #111827;
+            font-size: 14px;
+            font-weight: 800;
         }
 
         .order-total {
             color: #111827;
-            font-size: 24px;
-            font-weight: bold;
+            font-size: 25px;
+            font-weight: 800;
         }
 
+        /* ORDER DETAILS */
         .order-details {
-            margin-top: 20px;
+            border-top: 1px solid #edf0f4;
         }
 
         .order-details summary {
-            cursor: pointer;
+            padding: 17px 28px;
             color: #e63946;
-            font-weight: bold;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .order-details summary:hover {
+            background: #fff8f8;
+        }
+
+        .order-details[open] > summary {
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .details-content {
+            padding: 15px 28px 24px;
         }
 
         .table-scroll {
+            width: 100%;
             overflow-x: auto;
-            margin-top: 16px;
         }
 
         .items-table {
             width: 100%;
+            min-width: 480px;
             border-collapse: collapse;
-            min-width: 520px;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .items-table th,
         .items-table td {
-            padding: 14px;
-            border-bottom: 1px solid #e5e7eb;
+            padding: 14px 13px;
+            border-bottom: 1px solid #edf0f4;
             text-align: left;
         }
 
         .items-table th {
-            background: #f9fafb;
-            color: #374151;
+            color: #475569;
+            background: #f8fafc;
+            font-weight: 800;
         }
 
-        footer {
+        .items-table td {
+            color: #334155;
+        }
+
+        .order-product-name {
+            color: #111827;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            padding: 54px 24px;
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .empty-state h2 {
+            margin: 0 0 12px;
+            color: #111827;
+            font-size: 25px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 20px;
+            background: #e63946;
+            color: white;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .browse-btn:hover {
+            background: #c92f3b;
+            color: white;
+        }
+
+        /* FOOTER */
+        .orders-page footer.orders-footer {
             margin-top: auto;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            background: #111827;
+            text-align: center;
         }
 
-        @media (max-width: 800px) {
-            .navbar {
+        .orders-footer h3 {
+            margin: 0;
+            color: #ffca3a;
+            font-size: 16px;
+        }
+
+        .orders-footer p {
+            margin: 0;
+            color: #d1d5db;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .orders-page .navbar {
                 flex-wrap: wrap;
                 justify-content: center;
                 gap: 12px;
             }
 
-            .navbar nav {
-                display: flex;
-                justify-content: center;
+            .orders-page .navbar nav {
                 flex-wrap: wrap;
+                justify-content: center;
                 gap: 16px;
-                width: 100%;
-            }
-
-            .nav-buttons {
-                display: flex;
-            }
-
-            .history-page {
-                padding: 45px 20px 70px;
-            }
-
-            .history-heading {
-                align-items: flex-start;
             }
         }
 
-        @media (max-width: 540px) {
-            .history-heading {
-                flex-direction: column;
+        @media (max-width: 580px) {
+            .orders-page main.orders-main {
+                padding: 28px 15px 55px;
             }
 
             .order-count {
                 width: 100%;
             }
 
-            .empty-state {
-                padding: 55px 18px;
+            .order-top {
+                padding: 20px;
             }
 
-            .primary-btn,
-            .secondary-btn {
+            .order-top-actions {
                 width: 100%;
-                text-align: center;
+            }
+
+            .review-picker-panel {
+                left: 0;
+                right: auto;
+                width: min(340px, calc(100vw - 55px));
+            }
+
+            .order-overview {
+                margin: 0 20px;
+            }
+
+            .order-details summary {
+                padding: 16px 20px;
+            }
+
+            .details-content {
+                padding: 10px 14px 20px;
             }
         }
     </style>
 </head>
 
-<body>
+<body class="orders-page">
 
     <!-- NAVIGATION -->
     <header class="navbar">
-        <a href="/customer/search" class="logo">
-            <img src="/images/PokeVerse-logo.png"
-                 alt="PokeVerse Logo">
+
+        <a href="/customer" class="logo">
+            <img
+                src="/images/PokeVerse-logo.png"
+                alt="PokeVerse Logo">
         </a>
 
         <nav>
             <a href="/customer">Home</a>
             <a href="/customer/search">Shop Cards</a>
             <a href="/customer/cart">Cart</a>
-            <a href="/customer/orders" aria-current="page">
-                Orders
-            </a>
+
+            <a href="/customer/orders"
+               aria-current="page">Orders</a>
+
             <a href="/customer/tutorial">Tutorial</a>
         </nav>
 
         <div class="nav-buttons">
-            <a href="/customer/profile" class="login-btn">
-                Account
-            </a>
+            <a href="/customer/profile"
+               class="login-btn">Account</a>
 
-            <form action="/customer/logout" method="post">
-                <button type="submit" class="login-btn">
+            <form action="/customer/logout"
+                  method="post">
+                <button type="submit"
+                        class="login-btn">
                     Log Out
                 </button>
             </form>
         </div>
+
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="history-page">
+    <!-- MAIN -->
+    <main class="orders-main">
 
-        <div class="history-heading">
+        <!-- PAGE HEADING -->
+        <section class="orders-heading">
+
             <div>
-                <p class="eyebrow">POKEVERSE CUSTOMER</p>
+                <p class="orders-eyebrow">
+                    POKEVERSE CUSTOMER
+                </p>
 
                 <h1>My Orders</h1>
 
-                <p class="history-description">
+                <p class="orders-description">
                     Track your Pokémon card purchases
                     and review your order history.
                 </p>
@@ -349,138 +555,202 @@
 
             <div class="order-count">
                 <strong>${orders?size}</strong>
-                <span>
-                    <#if orders?size == 1>
-                        Total Order
-                    <#else>
-                        Total Orders
-                    </#if>
-                </span>
+                <span>Total Orders</span>
             </div>
-        </div>
 
-        <!-- EMPTY HISTORY -->
+        </section>
+
         <#if !orders?has_content>
 
+            <!-- EMPTY ORDERS -->
             <section class="empty-state">
-
-                <div class="empty-icon" aria-hidden="true">
-                    <svg width="42" height="42"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8"
-                         stroke-linecap="round"
-                         stroke-linejoin="round">
-                        <path d="M5 8h14l1 13H4L5 8Z"/>
-                        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
-                    </svg>
-                </div>
-
                 <h2>No purchases yet</h2>
 
                 <p>
                     You haven't placed an order yet.
-                    Discover Pokémon cards in the marketplace
-                    and start building your collection.
+                    Explore the marketplace to start collecting.
                 </p>
 
-                <div class="empty-actions">
-                    <a href="/customer/search"
-                       class="primary-btn">
-                        Explore Cards
-                    </a>
-
-                    <a href="/customer/profile"
-                       class="secondary-btn">
-                        My Account
-                    </a>
-                </div>
-
+                <a href="/customer/search"
+                   class="browse-btn">
+                    Explore Cards
+                </a>
             </section>
 
         <#else>
 
-            <!-- CUSTOMER ORDERS -->
-            <#list orders as order>
+            <!-- ALL ORDERS -->
+            <section class="orders-list">
 
-                <article class="order-card">
+                <#list orders as order>
 
-                    <div class="order-top">
-                        <div>
-                            <h2>Order #${order.id()?c}</h2>
+                    <article class="order-card">
 
-                            <p class="order-date">
-                                Placed on
-                                ${order.createdAt().getMonthValue()?string("00")}/${order.createdAt().getDayOfMonth()?string("00")}/${order.createdAt().getYear()?c}
-                            </p>
-                        </div>
+                        <!-- TOP: ORDER + REVIEW -->
+                        <div class="order-top">
 
-                        <span class="status">
-                            ${order.status()}
-                        </span>
-                    </div>
+                            <div>
+                                <p class="order-label">
+                                    ORDER SUMMARY
+                                </p>
 
-                    <div class="order-bottom">
-                        <div>
-                            <strong>Purchased Items:</strong>
-                            ${order.items()?size}
-                        </div>
+                                <h2>
+                                    Order #${order.id()?c}
+                                </h2>
 
-                        <div class="order-total">
-                            $${order.totalAmount()?string["0.00"]}
-                        </div>
-                    </div>
-
-                    <details class="order-details">
-                        <summary>View Order Details</summary>
-
-                        <#if order.items()?has_content>
-                            <div class="table-scroll">
-                                <table class="items-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Card Listing ID</th>
-                                            <th>Quantity</th>
-                                            <th>Unit Price</th>
-                                            <th>Subtotal</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <#list order.items() as item>
-                                            <tr>
-                                                <td>
-                                                    #${item.cardListingId()?c}
-                                                </td>
-                                                <td>
-                                                    ${item.quantity()?c}
-                                                </td>
-                                                <td>
-                                                    $${item.unitPrice()?string["0.00"]}
-                                                </td>
-                                                <td>
-                                                    $${item.subtotal()?string["0.00"]}
-                                                </td>
-                                            </tr>
-                                        </#list>
-                                    </tbody>
-                                </table>
+                                <p class="order-date">
+                                    Placed on
+                                    ${order.createdAt().getMonthValue()?string("00")}/${order.createdAt().getDayOfMonth()?string("00")}/${order.createdAt().getYear()?c}
+                                </p>
                             </div>
-                        <#else>
-                            <p>No items found for this order.</p>
-                        </#if>
-                    </details>
 
-                </article>
+                            <div class="order-top-actions">
 
-            </#list>
+                                <!-- STATUS -->
+                                <span class="order-status">
+                                    ${order.status()}
+                                </span>
+
+                                <!-- ONE REVIEW BUTTON PER ORDER -->
+                                <#if order.items()?has_content>
+
+                                    <details class="review-picker">
+
+                                        <summary>
+                                            <span class="review-star"
+                                                  aria-hidden="true">★</span>
+                                            Review
+                                        </summary>
+
+                                        <!-- REVIEW OPTIONS -->
+                                        <div class="review-picker-panel">
+
+                                            <p class="review-picker-title">
+                                                Choose a card from this order
+                                            </p>
+
+                                            <#list order.items() as item>
+
+                                                <div class="review-choice">
+
+                                                    <span class="review-choice-name">
+                                                        ${item.cardName()}
+                                                    </span>
+
+                                                    <a href="/customer/reviews/card/${item.cardListingId()?c}">
+                                                        Open
+                                                    </a>
+
+                                                </div>
+
+                                            </#list>
+
+                                        </div>
+
+                                    </details>
+
+                                </#if>
+
+                            </div>
+                        </div>
+
+                        <!-- ORDER TOTAL -->
+                        <div class="order-overview">
+
+                            <div>
+                                <span class="overview-label">
+                                    Purchased line items
+                                </span>
+
+                                <span class="overview-value">
+                                    ${order.items()?size}
+                                </span>
+                            </div>
+
+                            <div>
+                                <span class="overview-label">
+                                    Order total
+                                </span>
+
+                                <strong class="order-total">
+                                    $${order.totalAmount()?string["0.00"]}
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <!-- DETAILS -->
+                        <details class="order-details">
+
+                            <summary>
+                                View Order Details
+                            </summary>
+
+                            <div class="details-content">
+
+                                <#if order.items()?has_content>
+
+                                    <div class="table-scroll">
+                                        <table class="items-table">
+
+                                            <thead>
+                                                <tr>
+                                                    <th>Product</th>
+                                                    <th>Quantity</th>
+                                                    <th>Unit Price</th>
+                                                    <th>Subtotal</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+
+                                                <#list order.items() as item>
+
+                                                    <tr>
+                                                        <td>
+                                                            <span class="order-product-name">
+                                                                ${item.cardName()}
+                                                            </span>
+                                                        </td>
+
+                                                        <td>
+                                                            ${item.quantity()?c}
+                                                        </td>
+
+                                                        <td>
+                                                            $${item.unitPrice()?string["0.00"]}
+                                                        </td>
+
+                                                        <td>
+                                                            $${item.subtotal()?string["0.00"]}
+                                                        </td>
+                                                    </tr>
+
+                                                </#list>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                <#else>
+                                    <p>No items found for this order.</p>
+                                </#if>
+
+                            </div>
+                        </details>
+
+                    </article>
+
+                </#list>
+
+            </section>
 
         </#if>
 
     </main>
 
     <!-- FOOTER -->
-    <footer>
+    <footer class="orders-footer">
         <h3>PokeVerse</h3>
         <p>Buy. Sell. Collect.</p>
         <p>CSC 340 Software Engineering Project</p>

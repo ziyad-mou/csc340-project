@@ -1,4 +1,3 @@
-
 package com.pokeverse.pokeverse.controller;
 
 import org.springframework.stereotype.Controller;
@@ -17,13 +16,19 @@ public class CustomerPageController {
         this.cardBrowseService = cardBrowseService;
     }
 
+    // CUSTOMER HOME PAGE
+    @GetMapping("/customer")
+    public String homePage() {
+        return "customer/home";
+    }
+
+    // SHOP CARDS PAGE
     @GetMapping("/customer/search")
     public String searchPage(
             @RequestParam(required = false) String search,
             Model model) {
 
         model.addAttribute("cards", cardBrowseService.browseCards(search));
-
         model.addAttribute("search", search == null ? "" : search);
 
         return "customer/search";

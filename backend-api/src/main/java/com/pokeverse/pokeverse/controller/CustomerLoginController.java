@@ -1,3 +1,4 @@
+
 package com.pokeverse.pokeverse.controller;
 
 import org.springframework.stereotype.Controller;
@@ -31,7 +32,7 @@ public class CustomerLoginController {
 
         if (session != null
                 && session.getAttribute("customerId") != null) {
-            return "redirect:/customer/cart";
+            return "redirect:/customer/search";
         }
 
         return "customer/login";
@@ -67,7 +68,8 @@ public class CustomerLoginController {
                     customer.getId()
             );
 
-            return "redirect:/customer/cart";
+            // Redirect to Shop Cards after login
+            return "redirect:/customer/search";
 
         } catch (IllegalArgumentException exception) {
 

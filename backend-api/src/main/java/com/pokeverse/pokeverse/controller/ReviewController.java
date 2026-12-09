@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.SessionAttribute;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.pokeverse.pokeverse.dto.CreateReviewRequest;
 import com.pokeverse.pokeverse.dto.ReviewResponse;
@@ -30,38 +32,72 @@ public class ReviewController {
         this.reviewService = reviewService;
     }
 
-    // =====================================
-    // CREATE A REVIEW
-    // =====================================
-
+    // CREATE REVIEW
     @PostMapping
     public ResponseEntity<ReviewResponse> createReview(
+            @SessionAttribute(
+                    name = "customerId",
+                    required = false
+            ) Long customerId,
             @Valid @RequestBody CreateReviewRequest request) {
 
-        ReviewResponse response =
-                reviewService.createReview(request);
+        requireCustomer(
+                customerId,
+                request.customerId()
+        );
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(response);
+                .body(
+                        reviewService.createReview(request)
+                );
     }
 
-    // =====================================
-    // UPDATE A REVIEW
-    // =====================================
-
+    // UPDATE REVIEW
     @PutMapping("/{reviewId}")
     public ReviewResponse updateReview(
             @PathVariable Long reviewId,
+            @SessionAttribute(
+                    name = "customerId",
+                    required = false
+            ) Long customerId,
             @Valid @RequestBody UpdateReviewRequest request) {
 
-        return reviewService.updateReview(reviewId, request);
+        requireCustomer(
+                customerId,
+                request.customerId()
+        );
+
+        return reviewService.updateReview(
+                reviewId,
+                request
+        );
     }
 
-    // =====================================
-    // GET ONE REVIEW
-    // =====================================
+    // Verify authenticated customer identity.
+    private void requireCustomer(
+            Long sessionCustomerId,
+            Long requestedCustomerId) {
 
+        if (sessionCustomerId == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please log in"
+            );
+        }
+
+        if (!sessionCustomerId.equals(
+                requestedCustomerId)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Customer ID does not match login"
+            );
+        }
+    }
+
+    // GET SINGLE REVIEW
     @GetMapping("/{reviewId}")
     public ReviewResponse getReview(
             @PathVariable Long reviewId) {
@@ -69,25 +105,23 @@ public class ReviewController {
         return reviewService.getReview(reviewId);
     }
 
-    // =====================================
-    // GET REVIEWS FOR A CARD
-    // =====================================
-
+    // GET CARD REVIEWS
     @GetMapping("/card/{cardListingId}")
     public List<ReviewResponse> getCardReviews(
             @PathVariable Long cardListingId) {
 
-        return reviewService.getCardReviews(cardListingId);
+        return reviewService.getCardReviews(
+                cardListingId
+        );
     }
 
-    // =====================================
-    // GET REVIEWS BY A CUSTOMER
-    // =====================================
-
+    // GET CUSTOMER REVIEWS
     @GetMapping("/customer/{customerId}")
     public List<ReviewResponse> getCustomerReviews(
             @PathVariable Long customerId) {
 
-        return reviewService.getCustomerReviews(customerId);
+        return reviewService.getCustomerReviews(
+                customerId
+        );
     }
 }

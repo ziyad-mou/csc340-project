@@ -2,22 +2,71 @@
 <#ftl output_format="HTML" auto_esc=true>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>My Account | PokeVerse</title>
+
     <link rel="icon" href="/images/poke.png">
     <link rel="stylesheet" href="/css/base.css">
 
     <style>
-        body {
+        /* PAGE */
+        body.account-customer-page {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             background: #f7f8fc;
         }
 
-        .account-page {
+        /* MATCHING CUSTOMER HEADER */
+        .account-customer-page .navbar {
+            min-height: 70px;
+            padding: 8px 6%;
+        }
+
+        .account-customer-page .logo img {
+            height: 52px;
+            width: auto;
+        }
+
+        .account-customer-page .navbar nav {
+            gap: 26px;
+        }
+
+        .account-customer-page .navbar nav a {
+            font-size: 15px;
+        }
+
+        .account-customer-page .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-customer-page .nav-buttons form {
+            margin: 0;
+        }
+
+        .account-customer-page .login-btn,
+        .account-customer-page .signup-btn {
+            padding: 10px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .account-customer-page .account-active {
+            color: #e63946;
+            border-color: #e63946;
+        }
+
+        /* MAIN ACCOUNT PAGE */
+        .account-customer-page main.account-page {
             width: 100%;
             max-width: 1150px;
             margin: 0 auto;
@@ -26,6 +75,7 @@
             text-align: left;
         }
 
+        /* PAGE HEADING */
         .eyebrow {
             color: #e63946;
             font-size: 13px;
@@ -49,6 +99,7 @@
             line-height: 1.6;
         }
 
+        /* ACCOUNT GRID */
         .account-grid {
             display: grid;
             grid-template-columns: 340px minmax(0, 1fr);
@@ -56,6 +107,7 @@
             align-items: start;
         }
 
+        /* ACCOUNT PANELS */
         .account-panel {
             background: white;
             border: 1px solid #e5e7eb;
@@ -70,6 +122,7 @@
             margin: 0 0 12px;
         }
 
+        /* PROFILE AVATAR */
         .avatar {
             width: 75px;
             height: 75px;
@@ -83,6 +136,7 @@
             font-size: 32px;
         }
 
+        /* ACCOUNT DETAILS */
         .profile-detail {
             padding: 17px 0;
             border-bottom: 1px solid #e5e7eb;
@@ -101,6 +155,7 @@
             font-size: 15px;
         }
 
+        /* PURCHASE HISTORY LINK */
         .quick-link {
             display: block;
             background: #fff1f2;
@@ -116,6 +171,7 @@
             background: #ffe4e6;
         }
 
+        /* SECTION HEADINGS */
         .section-title {
             font-size: 17px;
             color: #111827;
@@ -124,6 +180,7 @@
             border-bottom: 1px solid #e5e7eb;
         }
 
+        /* PROFILE FORM */
         .profile-form {
             display: flex;
             flex-direction: column;
@@ -160,6 +217,7 @@
             box-shadow: 0 0 0 3px rgba(230,57,70,0.12);
         }
 
+        /* SIDE BY SIDE ADDRESS FIELDS */
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -172,6 +230,7 @@
             margin: 0;
         }
 
+        /* FORM BUTTONS */
         .form-actions {
             display: flex;
             flex-wrap: wrap;
@@ -202,8 +261,14 @@
             background: white;
             color: #374151;
             font-weight: bold;
+            text-decoration: none;
         }
 
+        .back-btn:hover {
+            background: #f3f4f6;
+        }
+
+        /* MESSAGES */
         .message {
             padding: 15px 18px;
             border-radius: 10px;
@@ -222,24 +287,40 @@
             color: #991b1b;
         }
 
-        .nav-buttons form {
-            margin: 0;
+        [hidden] {
+            display: none !important;
         }
 
-        footer {
+        /* FOOTER */
+        .account-customer-page footer {
             margin-top: auto;
         }
 
+        /* TABLET */
         @media (max-width: 850px) {
+            .account-customer-page .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .account-customer-page .navbar nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+
             .account-grid {
                 grid-template-columns: 1fr;
             }
 
-            .account-page {
+            .account-customer-page main.account-page {
                 padding: 40px 20px 70px;
             }
         }
 
+        /* MOBILE */
         @media (max-width: 540px) {
             .form-row {
                 grid-template-columns: 1fr;
@@ -262,67 +343,120 @@
                 width: 100%;
                 text-align: center;
             }
+
+            .account-customer-page main.account-page {
+                padding: 28px 15px 55px;
+            }
         }
     </style>
 </head>
 
-<body>
+<body class="account-customer-page">
 
     <!-- NAVIGATION -->
     <header class="navbar">
 
-        <a href="/customer/search" class="logo">
-            <img src="/images/PokeVerse-logo.png"
-                 alt="PokeVerse Logo">
+        <a href="/customer" class="logo">
+            <img
+                src="/images/PokeVerse-logo.png"
+                alt="PokeVerse Logo">
         </a>
 
         <nav>
-            <a href="/customer/search">Shop Cards</a>
-            <a href="/customer/cart">Cart</a>
-            <a href="/customer/orders">Orders</a>
-            <a href="/customer/profile"
-               aria-current="page">Account</a>
+            <a href="/customer">
+                Home
+            </a>
+
+            <a href="/customer/search">
+                Shop Cards
+            </a>
+
+            <a href="/customer/cart">
+                Cart
+            </a>
+
+            <a href="/customer/orders">
+                Orders
+            </a>
+
+            <a href="/customer/tutorial">
+                Tutorial
+            </a>
         </nav>
 
         <div class="nav-buttons">
+
             <#if loggedIn?? && loggedIn>
-                <form action="/customer/logout" method="post">
-                    <button class="login-btn" type="submit">
+
+                <a href="/customer/profile"
+                   class="login-btn account-active"
+                   aria-current="page">
+                    Account
+                </a>
+
+                <form action="/customer/logout"
+                      method="post">
+
+                    <button
+                        type="submit"
+                        class="login-btn">
                         Log Out
                     </button>
+
                 </form>
+
             <#else>
-                <a href="/customer/login" class="login-btn">
+
+                <a href="/customer/login"
+                   class="login-btn">
                     Login
                 </a>
+
+                <a href="/register"
+                   class="signup-btn">
+                    Sign Up
+                </a>
+
             </#if>
+
         </div>
 
     </header>
 
+    <!-- MAIN CONTENT -->
     <main class="account-page">
 
+        <!-- ACCOUNT HEADER -->
         <div class="account-heading">
-            <p class="eyebrow">POKEVERSE CUSTOMER</p>
-            <h1>My Account</h1>
-            <p class="description">
-                Manage your personal information and shipping details.
+
+            <p class="eyebrow">
+                POKEVERSE CUSTOMER
             </p>
+
+            <h1>My Account</h1>
+
+            <p class="description">
+                Manage your personal information
+                and shipping details.
+            </p>
+
         </div>
 
-        <!-- MESSAGES -->
+        <!-- ERROR MESSAGE -->
         <#if error??>
             <div class="message error" role="alert">
                 ${error}
             </div>
         </#if>
 
+        <!-- SUCCESS MESSAGE -->
         <#if success??>
             <div class="message success" role="status">
                 ${success}
             </div>
         </#if>
 
+        <!-- ACCOUNT GRID -->
         <div class="account-grid">
 
             <!-- LEFT: ACCOUNT OVERVIEW -->
@@ -333,22 +467,38 @@
                 </div>
 
                 <h2>Account Overview</h2>
+
                 <p class="description">
                     Your PokeVerse customer information.
                 </p>
 
+                <!-- FULL NAME -->
                 <div class="profile-detail">
+
                     <span>Full Name</span>
-                    <strong>${name!''}</strong>
+
+                    <strong>
+                        ${name!''}
+                    </strong>
+
                 </div>
 
+                <!-- EMAIL -->
                 <div class="profile-detail">
+
                     <span>Email Address</span>
-                    <strong>${email!''}</strong>
+
+                    <strong>
+                        ${email!''}
+                    </strong>
+
                 </div>
 
+                <!-- SAVED SHIPPING ADDRESS STATUS -->
                 <div class="profile-detail">
+
                     <span>Shipping Address</span>
+
                     <strong>
                         <#if shippingAddress?has_content>
                             Address saved
@@ -356,15 +506,18 @@
                             Not added yet
                         </#if>
                     </strong>
+
                 </div>
 
-                <a href="/customer/orders" class="quick-link">
+                <!-- PURCHASE HISTORY -->
+                <a href="/customer/orders"
+                   class="quick-link">
                     View Purchase History →
                 </a>
 
             </aside>
 
-            <!-- RIGHT: ACCOUNT SETTINGS -->
+            <!-- RIGHT: PERSONAL INFORMATION -->
             <section class="account-panel">
 
                 <h2>Personal Information</h2>
@@ -373,13 +526,16 @@
                     Edit your details and save your changes.
                 </p>
 
-                <form class="profile-form"
-                      id="profile-form"
-                      action="/customer/profile"
-                      method="post">
+                <!-- PROFILE FORM -->
+                <form
+                    class="profile-form"
+                    id="profile-form"
+                    action="/customer/profile"
+                    method="post">
 
                     <!-- FULL NAME -->
                     <div class="form-group">
+
                         <label for="profile-name">
                             Full Name
                         </label>
@@ -392,10 +548,12 @@
                             value="${name!''}"
                             autocomplete="name"
                             required>
+
                     </div>
 
                     <!-- EMAIL -->
                     <div class="form-group">
+
                         <label for="profile-email">
                             Email Address
                         </label>
@@ -408,9 +566,10 @@
                             value="${email!''}"
                             autocomplete="email"
                             required>
+
                     </div>
 
-                    <!-- SHIPPING ADDRESS SECTION -->
+                    <!-- SHIPPING ADDRESS HEADER -->
                     <h3 class="section-title">
                         Shipping Address
                     </h3>
@@ -422,6 +581,7 @@
 
                     <!-- STREET -->
                     <div class="form-group">
+
                         <label for="street">
                             Street Address
                         </label>
@@ -432,10 +592,12 @@
                             maxlength="100"
                             autocomplete="address-line1"
                             placeholder="123 Main Street">
+
                     </div>
 
                     <!-- APARTMENT -->
                     <div class="form-group">
+
                         <label for="unit">
                             Apartment / Suite / Unit
                         </label>
@@ -446,13 +608,18 @@
                             maxlength="50"
                             autocomplete="address-line2"
                             placeholder="Apt 4B (optional)">
+
                     </div>
 
                     <!-- CITY AND STATE -->
                     <div class="form-row">
 
+                        <!-- CITY -->
                         <div class="form-group">
-                            <label for="city">City</label>
+
+                            <label for="city">
+                                City
+                            </label>
 
                             <input
                                 id="city"
@@ -460,9 +627,12 @@
                                 maxlength="60"
                                 autocomplete="address-level2"
                                 placeholder="Greensboro">
+
                         </div>
 
+                        <!-- STATE -->
                         <div class="form-group">
+
                             <label for="region">
                                 State / Province
                             </label>
@@ -473,6 +643,7 @@
                                 maxlength="60"
                                 autocomplete="address-level1"
                                 placeholder="NC">
+
                         </div>
 
                     </div>
@@ -480,7 +651,9 @@
                     <!-- ZIP AND COUNTRY -->
                     <div class="form-row">
 
+                        <!-- POSTAL CODE -->
                         <div class="form-group">
+
                             <label for="postal">
                                 ZIP / Postal Code
                             </label>
@@ -491,9 +664,12 @@
                                 maxlength="20"
                                 autocomplete="postal-code"
                                 placeholder="27401">
+
                         </div>
 
+                        <!-- COUNTRY -->
                         <div class="form-group">
+
                             <label for="country">
                                 Country
                             </label>
@@ -504,30 +680,45 @@
                                 maxlength="50"
                                 autocomplete="country-name"
                                 placeholder="United States">
+
                         </div>
 
                     </div>
 
-                    <!-- BACKEND ADDRESS VALUE -->
+                    <!-- HIDDEN SHIPPING ADDRESS VALUE -->
+                    <!--
+                        The existing Java controller expects
+                        one shippingAddress field.
+
+                        JavaScript combines the six visible
+                        fields into this hidden value.
+                    -->
                     <input
                         type="hidden"
                         id="shippingAddress"
                         name="shippingAddress"
                         value="${shippingAddress!''}">
 
-                    <p id="address-error"
-                       class="message error"
-                       role="alert"
-                       hidden></p>
+                    <!-- CLIENT-SIDE ADDRESS ERROR -->
+                    <p
+                        id="address-error"
+                        class="message error"
+                        role="alert"
+                        hidden>
+                    </p>
 
-                    <!-- BUTTONS -->
+                    <!-- FORM ACTIONS -->
                     <div class="form-actions">
 
-                        <button class="save-btn" type="submit">
+                        <button
+                            class="save-btn"
+                            type="submit">
                             Save Changes
                         </button>
 
-                        <a href="/customer/search" class="back-btn">
+                        <a
+                            href="/customer/search"
+                            class="back-btn">
                             Back to Shop
                         </a>
 
@@ -541,16 +732,23 @@
 
     </main>
 
+    <!-- FOOTER -->
     <footer>
         <h3>PokeVerse</h3>
         <p>Buy. Sell. Collect.</p>
         <p>CSC 340 Software Engineering Project</p>
     </footer>
 
+    <!-- SHIPPING ADDRESS HANDLING -->
     <script>
-        const form = document.getElementById("profile-form");
-        const hiddenAddress = document.getElementById("shippingAddress");
-        const addressError = document.getElementById("address-error");
+        const form =
+            document.getElementById("profile-form");
+
+        const hiddenAddress =
+            document.getElementById("shippingAddress");
+
+        const addressError =
+            document.getElementById("address-error");
 
         const fieldIds = [
             "street",
@@ -561,41 +759,78 @@
             "country"
         ];
 
-        // Load the saved address back into separate fields.
+        // Load saved shipping address into the
+        // six separate address inputs.
         const savedAddress = hiddenAddress.value;
 
         if (savedAddress.includes("\n")) {
+
             const parts = savedAddress.split("\n");
 
             fieldIds.forEach((id, index) => {
-                document.getElementById(id).value = parts[index] || "";
+                document.getElementById(id).value =
+                    parts[index] || "";
             });
+
         } else if (savedAddress.trim()) {
-            // Preserve older addresses saved as a single line.
-            document.getElementById("street").value = savedAddress;
+
+            // Preserve older single-line addresses.
+            document.getElementById("street").value =
+                savedAddress;
+
         } else {
-            document.getElementById("country").value = "United States";
+
+            // Default country for a new address.
+            document.getElementById("country").value =
+                "United States";
+
         }
 
+        // Validate address and prepare it for
+        // the existing Spring Boot controller.
         form.addEventListener("submit", function (event) {
 
             const values = fieldIds.map(id =>
-                document.getElementById(id).value.trim()
+                document.getElementById(id)
+                    .value.trim()
                     .replace(/\s+/g, " ")
             );
 
-            const [street, unit, city, region, postal, country] = values;
+            const [
+                street,
+                unit,
+                city,
+                region,
+                postal,
+                country
+            ] = values;
 
-            // The address is optional. If entered, require
-            // enough information for a complete address.
-            const hasAddress = [street, unit, city, region, postal]
-                .some(value => value.length > 0);
+            // The address is optional.
+            // If entered, the required address
+            // parts must be completed.
+            const hasAddress = [
+                street,
+                unit,
+                city,
+                region,
+                postal
+            ].some(value => value.length > 0);
 
-            if (hasAddress &&
-                (!street || !city || !region || !postal || !country)) {
+            if (
+                hasAddress &&
+                (
+                    !street ||
+                    !city ||
+                    !region ||
+                    !postal ||
+                    !country
+                )
+            ) {
 
                 event.preventDefault();
+
                 addressError.hidden = false;
+
                 addressError.textContent =
                     "Please complete Street Address, City, State, " +
                     "ZIP / Postal Code, and Country.";
@@ -603,11 +838,18 @@
                 return;
             }
 
-            const combined = hasAddress ? values.join("\n") : "";
+            // Store the six fields in the same
+            // format expected by the backend.
+            const combined =
+                hasAddress ? values.join("\n") : "";
 
+            // Match the database length limit.
             if (combined.length > 255) {
+
                 event.preventDefault();
+
                 addressError.hidden = false;
+
                 addressError.textContent =
                     "The shipping address is too long. " +
                     "Please shorten it to 255 characters total.";
@@ -615,10 +857,12 @@
                 return;
             }
 
+            // Address is valid.
             addressError.hidden = true;
 
-            // Keep the existing Spring Boot controller working.
+            // Submit to the existing controller.
             hiddenAddress.value = combined;
+
         });
     </script>
 
