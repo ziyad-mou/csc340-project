@@ -11,6 +11,8 @@ import org.springframework.data.repository.query.Param;
 
 public interface ProviderRepository extends JpaRepository<Provider, Long> {
 
+    Optional<Provider> findByEmailIgnoreCase(String email);
+
     boolean existsByEmailIgnoreCase(String email);
 
     boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);

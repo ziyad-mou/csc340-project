@@ -387,10 +387,10 @@
                     <li>Access existing seller profiles</li>
                 </ul>
 
-                <a href="/index.html"
-                   class="role-button provider-button">
-                    Open Seller Center
-                </a>
+                    <a href="/seller/login"
+                    class="role-button provider-button">
+                        Open Seller Center
+                    </a>
 
                 <div class="role-secondary">
                     New seller?
