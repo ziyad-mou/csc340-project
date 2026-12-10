@@ -333,6 +333,35 @@ A Provider's sales statistics include:
 
 Statistics are calculated from the Order and OrderItem records associated with the Provider's listings.
 
+## Provider Pages and MVC Implementation
+
+**Developer:** Anuraj Subedi  
+**GitHub Issue:** #38
+
+The Provider interface uses Spring MVC and FreeMarker. Page controllers call ProviderService, which uses the shared repositories and Neon PostgreSQL database.
+
+| Use Case | Controller | View | Service and Repository |
+|---|---|---|---|
+| Register, view, edit, and remove Provider profile | ProviderPageController | provider/profile-new.ftlh, provider/profile.ftlh | ProviderService, ProviderRepository |
+| Provider login and logout | ProviderLoginController | provider/login.ftlh | ProviderService, ProviderRepository |
+| Create and edit card listings | ProviderPageController | provider/listing-new.ftlh | ProviderService, CardListingRepository |
+| View inventory and remove eligible listings | ProviderPageController | provider/listings.ftlh | ProviderService, CardListingRepository |
+| View sales statistics | ProviderDashboardController | provider/statistics.ftlh | ProviderService, OrderItemRepository |
+| Read buyer reviews and create or update replies | ProviderDashboardController | provider/reviews.ftlh | ProviderService, ReviewRepository |
+
+ProviderAccessInterceptor and ProviderWebConfig protect Provider operations using the signed-in seller's session and Provider ID.
+
+### Provider Final Testing
+
+- Created, edited, and removed a temporary Provider profile.
+- Created and edited listings, updated stock, and removed a temporary listing.
+- Verified that a customer purchase reduced stock from 12 to 10.
+- Confirmed one order, $25.00 revenue, two packs sold, and one unique customer.
+- Posted and updated a seller reply and confirmed that the customer could read it.
+- Verified that purchased listings and Provider profiles with listings cannot be removed.
+- Confirmed that saved orders, inventory, statistics, and replies remained after restarting the application.
+- Maven verification completed with BUILD SUCCESS.
+
 # Database and JPA Relationships
 
 PokeVerse uses PostgreSQL hosted on Neon.

@@ -100,53 +100,123 @@
 ### 2.2 Provider Stories
 
 - **US-6 — Create a Card Listing**  
-  *_Story:_* As a provider, I want to create a card listing so that I can make Pokémon cards available for customers.  
-  *_Priority:_* Must  
-  *_Acceptance:_*
-
+  _Story:_ As a provider, I want to create a card listing so that I can make Pokémon cards available for customers.  
+  _Priority:_ Must  
+  _Acceptance:_
   ```gherkin
   Scenario: Provider creates a card listing
     Given the provider is logged in
-    When the provider submits the required information for a Pokémon card listing
-    Then the card listing is created and made available to customers
+    When the provider submits a valid name, description, condition, price, and stock
+    Then the listing is saved under the provider's account
+    And the listing appears in the provider's inventory
+    And customers can find the listing while shopping
   ```
 
-  **US-7 — Update Inventory**  
-  *_Story:_* As a provider, I want to update my inventory so that customers see accurate card availability.  
-  *_Priority:_* Must  
-  *_Acceptance:_*
-  
+- **US-7 — Update Inventory**  
+  _Story:_ As a provider, I want to edit my listings and update inventory so that customers see accurate product information and availability.  
+  _Priority:_ Must  
+  _Acceptance:_
   ```gherkin
-   Scenario: Provider updates inventory
-  Given the provider has an existing card listing
-  When the provider updates the inventory for the card
-  Then the updated inventory is saved and reflected in the listing
+  Scenario: Provider updates a listing
+    Given the provider is logged in and owns an existing listing
+    When the provider changes the listing details, price, or stock
+    Then the updated information is saved
+    And the changes remain visible after refreshing the page
+
+  Scenario: Provider submits invalid stock
+    Given the provider is editing their own listing
+    When the provider submits a negative stock quantity
+    Then the update is rejected
+    And a validation message is displayed
+
+  Scenario: Provider removes an eligible listing
+    Given the provider owns a listing without customer references
+    When the provider confirms removal
+    Then the listing is removed from inventory and customer shopping
+
+  Scenario: Provider attempts to remove a purchased listing
+    Given the provider's listing has been purchased
+    When the provider attempts to remove the listing
+    Then removal is blocked
+    And the customer's purchase history is preserved
   ```
 
-  **US-8 — View Sales Statistics**  
-  *_Story:_* As a provider, I want to view my sales statistics so that I can track my sales activity.  
-  *_Priority:_* Must  
-  *_Acceptance:_*
-  
+- **US-8 — View Sales Statistics**  
+  _Story:_ As a provider, I want to view my sales statistics so that I can track my sales activity.  
+  _Priority:_ Must  
+  _Acceptance:_
   ```gherkin
-   Scenario: Provider views sales statistics
-  Given the provider has sales data
-  When the provider views their sales statistics
-  Then the provider's sales statistics are displayed
+  Scenario: Provider views sales statistics
+    Given the provider is logged in
+    When the provider opens Statistics
+    Then the provider's total orders, revenue, packs sold, and unique customers are displayed
+
+  Scenario: Statistics reflect a completed purchase
+    Given a customer purchases two packs at $12.50 each from the provider
+    When the provider refreshes Statistics
+    Then total orders increase by one
+    And revenue increases by $25.00
+    And packs sold increase by two
+    And unique customers increase only if the buyer is new to the provider
   ```
-  
-  **US-9 — See Reviews from Buyers**  
-  *_Story:_* As a provider, I want to read and reply to buyer reviews so that I can respond to customer feedback.
-  *_Priority:_* Must  
-  *_Acceptance:_*
-  
+
+- **US-9 — See Reviews from Buyers**  
+  _Story:_ As a provider, I want to read and reply to buyer reviews so that I can respond to customer feedback.  
+  _Priority:_ Must  
+  _Acceptance:_
   ```gherkin
-   Scenario: Provider views buyer reviews
-  Given buyers have submitted reviews for the provider's cards
-  When the provider opens their reviews
-  Then the buyer reviews are displayed
+  Scenario: Provider views buyer reviews
+    Given buyers have submitted reviews for the provider's listings
+    When the provider opens Buyer reviews
+    Then the buyer ratings and comments are displayed
+
+  Scenario: Provider posts or updates a reply
+    Given a buyer review belongs to the provider's listing
+    When the provider submits a valid seller reply
+    Then the reply is saved and can be updated
+    And the customer can see the saved reply
+    And the buyer's original rating and comment remain unchanged
+
+  Scenario: Provider attempts to reply to another provider's review
+    Given a review belongs to another provider's listing
+    When the provider attempts to reply
+    Then the operation is denied
   ```
-  
+
+- **US-10 — Manage Provider Account and Profile**  
+  _Story:_ As a provider, I want to register, sign in, and manage my shop profile so that my listings and activity belong to my account.  
+  _Priority:_ Must  
+  _Acceptance:_
+  ```gherkin
+  Scenario: Provider registers and edits a profile
+    Given the provider does not already have an account
+    When the provider registers with valid shop information and a unique email
+    Then the profile is created and the provider is signed in
+    And the provider can edit and save their shop information
+
+  Scenario: Provider signs in and out
+    Given the provider has an existing account
+    When the provider submits valid login credentials
+    Then the provider can access their seller pages
+    And logging out ends the authenticated session
+
+  Scenario: Provider removes an eligible profile
+    Given the provider is logged in and owns no listings
+    When the provider confirms profile removal
+    Then the profile is deleted
+    And the provider's session ends
+
+  Scenario: Provider attempts to remove a profile with listings
+    Given the provider still owns listings
+    When the provider attempts to remove their profile
+    Then removal is blocked
+
+  Scenario: Provider accesses another provider's private pages
+    Given the provider is logged in
+    When the provider requests another provider's private pages
+    Then access is denied
+  ```
+
 ## 3. Non-Functional Requirements
 
 - **Performance:** Card search results should display within 3 seconds.
