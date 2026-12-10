@@ -1,4 +1,3 @@
-
 package com.pokeverse.pokeverse.controller;
 
 import java.util.List;
@@ -11,6 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.SessionAttribute;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.pokeverse.pokeverse.dto.OrderResponse;
 import com.pokeverse.pokeverse.dto.PlaceOrderRequest;
@@ -34,7 +35,14 @@ public class OrderController {
 
     @PostMapping
     public ResponseEntity<OrderResponse> placeOrder(
+            @SessionAttribute(
+                    name = "customerId",
+                    required = false
+            ) Long sessionCustomerId,
             @Valid @RequestBody PlaceOrderRequest request) {
+
+        // Customers can only place orders for themselves.
+        requireCustomer(sessionCustomerId, request.customerId());
 
         List<OrderService.OrderLine> items =
                 request.items()
@@ -61,7 +69,14 @@ public class OrderController {
 
     @GetMapping("/customer/{customerId}")
     public List<OrderResponse> getPurchaseHistory(
+            @SessionAttribute(
+                    name = "customerId",
+                    required = false
+            ) Long sessionCustomerId,
             @PathVariable Long customerId) {
+
+        // Customers can only view their own purchase history.
+        requireCustomer(sessionCustomerId, customerId);
 
         return orderService.getPurchaseHistory(customerId);
     }
@@ -72,8 +87,51 @@ public class OrderController {
 
     @GetMapping("/{orderId}")
     public OrderResponse getOrder(
+            @SessionAttribute(
+                    name = "customerId",
+                    required = false
+            ) Long sessionCustomerId,
             @PathVariable Long orderId) {
 
-        return orderService.getOrder(orderId);
+        // Check login before looking up the order.
+        requireLogin(sessionCustomerId);
+
+        OrderResponse order = orderService.getOrder(orderId);
+
+        // Customers can only view their own orders.
+        requireCustomer(sessionCustomerId, order.customerId());
+
+        return order;
+    }
+
+    // =========================================
+    // VERIFY AUTHENTICATED CUSTOMER IDENTITY
+    // =========================================
+
+    private void requireLogin(Long sessionCustomerId) {
+
+        if (sessionCustomerId == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please log in"
+            );
+        }
+    }
+
+    private void requireCustomer(
+            Long sessionCustomerId,
+            Long requestedCustomerId) {
+
+        requireLogin(sessionCustomerId);
+
+        if (!sessionCustomerId.equals(
+                requestedCustomerId)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Customer ID does not match login"
+            );
+        }
     }
 }

@@ -1,3 +1,4 @@
+
 <#ftl output_format="HTML" auto_esc=true>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,15 +23,25 @@
             background: #f6f7fb;
         }
 
-        /* NAVIGATION */
+        /* NAVIGATION - MATCH OTHER CUSTOMER PAGES */
         .customer-auth .navbar {
-            min-height: 65px;
+            min-height: 70px;
             padding: 8px 6%;
         }
 
         .customer-auth .logo img {
-            height: 48px;
+            height: 52px;
             width: auto;
+        }
+
+        .customer-auth .navbar nav {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .customer-auth .navbar nav a {
+            font-size: 15px;
         }
 
         .customer-auth .nav-buttons {
@@ -41,6 +52,20 @@
 
         .customer-auth .nav-buttons form {
             margin: 0;
+        }
+
+        .customer-auth .nav-buttons .login-btn,
+        .customer-auth .nav-buttons .signup-btn {
+            padding: 10px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .customer-auth .nav-buttons a[aria-current="page"] {
+            border-color: #e63946;
+            color: #e63946;
         }
 
         /* MAIN AREA */
@@ -248,16 +273,41 @@
             font-size: 11px;
         }
 
-        /* MOBILE */
-        @media (max-width: 600px) {
+        /* TABLET AND MOBILE */
+        @media (max-width: 850px) {
             .customer-auth .navbar {
                 flex-wrap: wrap;
-                justify-content: center;
-                gap: 10px;
+                justify-content: space-between;
+                gap: 12px;
             }
 
             .customer-auth .navbar nav {
-                display: none;
+                display: flex;
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px 18px;
+            }
+
+            .customer-auth .nav-buttons {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .customer-auth .navbar {
+                padding: 10px 5%;
+            }
+
+            .customer-auth .navbar nav a {
+                font-size: 13px;
+            }
+
+            .customer-auth .nav-buttons .login-btn,
+            .customer-auth .nav-buttons .signup-btn {
+                padding: 9px 12px;
+                font-size: 12px;
             }
 
             .customer-auth main.auth-stage {
@@ -280,16 +330,18 @@
     <!-- NAVIGATION -->
     <header class="navbar">
 
-        <a href="/" class="logo">
+        <a href="<#if loggedIn?? && loggedIn>/customer<#else>/</#if>" class="logo">
             <img
                 src="/images/PokeVerse-logo.png"
                 alt="PokeVerse Logo">
         </a>
 
-        <nav>
-            <a href="/">Home</a>
+        <nav aria-label="Customer navigation">
+            <a href="<#if loggedIn?? && loggedIn>/customer<#else>/</#if>">Home</a>
             <a href="/customer/search">Shop Cards</a>
             <a href="/customer/cart">Cart</a>
+            <a href="/customer/orders">Orders</a>
+            <a href="/customer/tutorial">Tutorial</a>
         </nav>
 
         <div class="nav-buttons">

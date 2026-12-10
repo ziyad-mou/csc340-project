@@ -302,3 +302,33 @@ footer p {
         width: 100%;
     }
 }
+/* ==========================================
+   GLOBAL FOOTER
+========================================== */
+
+footer {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+footer h3 {
+    color: #ffca3a;
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+footer p {
+    color: #d1d5db;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.4;
+}
