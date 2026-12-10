@@ -43,6 +43,29 @@ public class ProviderService {
         this.items = items;
     }
 
+    @Transactional(readOnly = true)
+    public Provider authenticateProvider(String email, String password) {
+
+    if (email == null || email.isBlank()
+            || password == null || password.isBlank()
+            || password.getBytes(StandardCharsets.UTF_8).length > 72) {
+
+        throw new IllegalArgumentException("Invalid email or password.");
+    }
+
+    Provider provider = providers
+            .findByEmailIgnoreCase(email.trim())
+            .orElseThrow(() ->
+                    new IllegalArgumentException("Invalid email or password."));
+
+    if (!encoder.matches(password, provider.getPasswordHash())
+            || !"ACTIVE".equals(provider.getAccountStatus())) {
+
+        throw new IllegalArgumentException("Invalid email or password.");
+    }
+
+    return provider;
+}
     public Provider create(ProviderCreateRequest request) {
         if (request.password()
                 .getBytes(StandardCharsets.UTF_8).length > 72) {
