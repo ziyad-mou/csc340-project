@@ -12,7 +12,7 @@ The backend uses Java 25, Spring Boot, Spring Data JPA, and Neon PostgreSQL. The
  
 # UML Class Diagram
  
-![PokeVerse Class Diagram](../docs/PokeVerseClassDiagram.png)
+![PokeVerse Class Diagram](../docs/PokeVerseClassDiagramFinal.png)
  
 # API Overview
  
