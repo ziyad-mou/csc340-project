@@ -4,11 +4,13 @@ import java.io.IOException;
 import java.util.Map;
 
 import com.pokeverse.pokeverse.controller.ProviderController;
+import com.pokeverse.pokeverse.controller.ProviderDashboardController;
 import com.pokeverse.pokeverse.controller.ProviderPageController;
 import com.pokeverse.pokeverse.service.ProviderService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.server.ResponseStatusException;
@@ -38,6 +40,8 @@ public class ProviderAccessInterceptor implements HandlerInterceptor {
                 .isAssignableFrom(endpoint.getBeanType());
 
         boolean page = ProviderPageController.class
+                .isAssignableFrom(endpoint.getBeanType())
+                || ProviderDashboardController.class
                 .isAssignableFrom(endpoint.getBeanType());
 
         if (!api && !page) {
@@ -69,7 +73,8 @@ public class ProviderAccessInterceptor implements HandlerInterceptor {
                 return requireLogin(api, request, response);
             }
         } catch (ResponseStatusException exception) {
-            if (exception.getStatusCode().value() != 404) {
+            if (exception.getStatusCode().value()
+                    != HttpStatus.NOT_FOUND.value()) {
                 throw exception;
             }
 
@@ -85,6 +90,7 @@ public class ProviderAccessInterceptor implements HandlerInterceptor {
         if (rawVariables instanceof Map<?, ?> variables
                 && variables.get("providerId") != null) {
             requestedId = variables.get("providerId").toString();
+
         } else if (page && "openProfile".equals(methodName)) {
             requestedId = request.getParameter("providerId");
         }
@@ -95,12 +101,14 @@ public class ProviderAccessInterceptor implements HandlerInterceptor {
                     response.sendError(
                             HttpServletResponse.SC_FORBIDDEN,
                             "You can only access your own seller account.");
+
                     return false;
                 }
             } catch (NumberFormatException exception) {
                 response.sendError(
                         HttpServletResponse.SC_BAD_REQUEST,
                         "Invalid seller ID.");
+
                 return false;
             }
         }
