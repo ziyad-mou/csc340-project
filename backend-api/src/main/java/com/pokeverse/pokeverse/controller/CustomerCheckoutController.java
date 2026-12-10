@@ -1,4 +1,3 @@
-
 package com.pokeverse.pokeverse.controller;
 
 import java.math.BigDecimal;
@@ -110,6 +109,10 @@ public class CustomerCheckoutController {
                     name = "customerId",
                     required = false
             ) Long customerId,
+            @RequestParam(
+                    name = "shippingAddress",
+                    required = false
+            ) String shippingAddress,
             RedirectAttributes redirectAttributes) {
 
         if (customerId == null) {
@@ -121,15 +124,42 @@ public class CustomerCheckoutController {
             Customer customer =
                     customerService.getCustomer(customerId);
 
+            // No saved address yet: use the address entered
+            // on the checkout page and save it to the profile.
             if (customer.getShippingAddress() == null
                     || customer.getShippingAddress().isBlank()) {
 
-                redirectAttributes.addFlashAttribute(
-                        "error",
-                        "Please add your shipping address first."
-                );
+                String newAddress =
+                        shippingAddress == null
+                                ? ""
+                                : shippingAddress.trim();
 
-                return "redirect:/customer/profile";
+                if (newAddress.isBlank()) {
+
+                    redirectAttributes.addFlashAttribute(
+                            "error",
+                            "Please enter your shipping address."
+                    );
+
+                    return "redirect:/customer/checkout";
+                }
+
+                if (newAddress.length() > 255) {
+
+                    redirectAttributes.addFlashAttribute(
+                            "error",
+                            "The shipping address must be 255 characters or fewer."
+                    );
+
+                    return "redirect:/customer/checkout";
+                }
+
+                customerService.updateCustomer(
+                        customerId,
+                        customer.getName(),
+                        customer.getEmail(),
+                        newAddress
+                );
             }
 
             // Save order and update inventory.

@@ -1,4 +1,3 @@
-
 <#ftl output_format="HTML" auto_esc=true>
 <!DOCTYPE html>
 <html lang="en">
@@ -459,6 +458,64 @@
             font-size: 15px;
         }
 
+        /* ADD AN ADDRESS DURING CHECKOUT */
+        .address-intro {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .address-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .address-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .address-form .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .address-form label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .address-form input {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 48px;
+            padding: 11px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            background: white;
+            color: var(--ink);
+            font: inherit;
+            font-size: 15px;
+        }
+
+        .address-form input:focus {
+            outline: none;
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.12);
+        }
+
+        .address-error {
+            margin: 14px 0 0;
+            color: #991b1b;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
         footer {
             margin-top: auto;
         }
@@ -516,6 +573,10 @@
 
             .panel-body {
                 padding: 0 18px 19px;
+            }
+
+            .address-form .form-row {
+                grid-template-columns: 1fr;
             }
 
             .products-list {
@@ -733,10 +794,12 @@
                             </div>
                         </div>
 
-                        <a href="/customer/profile"
-                           class="edit-link">
-                            Edit address
-                        </a>
+                        <#if shippingAddress?has_content>
+                            <a href="/customer/profile"
+                               class="edit-link">
+                                Edit address
+                            </a>
+                        </#if>
                     </div>
 
                     <div class="panel-body">
@@ -761,14 +824,92 @@
 
                         <#else>
 
-                            <div class="missing-address">
-                                Add a shipping address to your
-                                Account before placing an order.
+                            <!--
+                                No saved address yet. The customer enters it
+                                here, and it is saved to their profile when
+                                the order is placed. The inputs belong to the
+                                place-order form through the form attribute.
+                            -->
+                            <p class="address-intro">
+                                Enter the address for this order.
+                                It will also be saved to your account.
+                            </p>
 
-                                <a href="/customer/profile">
-                                    Add an address
-                                </a>
+                            <div class="address-form">
+
+                                <div class="form-group">
+                                    <label for="street">Street Address</label>
+                                    <input id="street"
+                                           type="text"
+                                           form="place-order-form"
+                                           maxlength="100"
+                                           autocomplete="address-line1"
+                                           placeholder="123 Main Street"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="unit">Apartment / Suite / Unit</label>
+                                    <input id="unit"
+                                           type="text"
+                                           form="place-order-form"
+                                           maxlength="50"
+                                           autocomplete="address-line2"
+                                           placeholder="Apt 4B (optional)">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city">City</label>
+                                        <input id="city"
+                                               type="text"
+                                               form="place-order-form"
+                                               maxlength="60"
+                                               autocomplete="address-level2"
+                                               required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="region">State / Province</label>
+                                        <input id="region"
+                                               type="text"
+                                               form="place-order-form"
+                                               maxlength="60"
+                                               autocomplete="address-level1"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="postal">ZIP / Postal Code</label>
+                                        <input id="postal"
+                                               type="text"
+                                               form="place-order-form"
+                                               maxlength="20"
+                                               autocomplete="postal-code"
+                                               required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="country">Country</label>
+                                        <input id="country"
+                                               type="text"
+                                               form="place-order-form"
+                                               maxlength="50"
+                                               autocomplete="country-name"
+                                               value="United States"
+                                               required>
+                                    </div>
+                                </div>
+
                             </div>
+
+                            <p id="address-error"
+                               class="address-error"
+                               role="alert"
+                               hidden>
+                            </p>
 
                         </#if>
 
@@ -901,46 +1042,32 @@
                         </strong>
                     </div>
 
-                    <p class="summary-caption">
-                        Demo total. No additional charges are applied.
-                    </p>
-
-                    <div class="demo-notice">
-                        <strong>Demo checkout only</strong>
-
-                        No real payment will be collected.
-                        Placing this order saves it to PokeVerse
-                        and reduces the listed card inventory.
-                    </div>
+                
+                
 
                     <!-- PLACE ORDER -->
-                    <#if shippingAddress?has_content>
+                    <form
+                        id="place-order-form"
+                        action="/customer/checkout"
+                        method="post">
 
-                        <form
-                            id="place-order-form"
-                            action="/customer/checkout"
-                            method="post">
+                        <#if !shippingAddress?has_content>
+                            <!-- Filled by JavaScript from the address fields -->
+                            <input type="hidden"
+                                   id="shippingAddress"
+                                   name="shippingAddress"
+                                   value="">
+                        </#if>
 
-                            <button
-                                class="checkout-submit"
-                                id="place-order-button"
-                                type="submit">
+                        <button
+                            class="checkout-submit"
+                            id="place-order-button"
+                            type="submit">
 
-                                Place demo order
+                            Place demo order
 
-                            </button>
-                        </form>
-
-                    <#else>
-
-                        <a class="address-cta"
-                           href="/customer/profile">
-
-                            Add an address to continue
-
-                        </a>
-
-                    </#if>
+                        </button>
+                    </form>
 
                     <a href="/customer/cart"
                        class="back-cart">
@@ -964,8 +1091,81 @@
         const orderForm =
             document.getElementById('place-order-form');
 
+        // Only present when the customer has no saved address.
+        const hiddenAddress =
+            document.getElementById('shippingAddress');
+
+        const addressError =
+            document.getElementById('address-error');
+
+        // Same order and format as the profile page:
+        // one line per field, joined with new lines.
+        const addressFieldIds = [
+            'street',
+            'unit',
+            'city',
+            'region',
+            'postal',
+            'country'
+        ];
+
+        function showAddressError(message) {
+            addressError.textContent = message;
+            addressError.hidden = false;
+        }
+
         if (orderForm) {
-            orderForm.addEventListener('submit', function () {
+            orderForm.addEventListener('submit', function (event) {
+
+                if (hiddenAddress) {
+
+                    const values = addressFieldIds.map(id =>
+                        document.getElementById(id)
+                            .value.trim()
+                            .replace(/\s+/g, ' ')
+                    );
+
+                    const [
+                        street,
+                        unit,
+                        city,
+                        region,
+                        postal,
+                        country
+                    ] = values;
+
+                    if (!street || !city || !region
+                            || !postal || !country) {
+
+                        event.preventDefault();
+
+                        showAddressError(
+                            'Please complete Street Address, City, State, ' +
+                            'ZIP / Postal Code, and Country.'
+                        );
+
+                        return;
+                    }
+
+                    const combined = values.join('\n');
+
+                    // Match the database length limit. Browsers send
+                    // each new line as two characters (\r\n).
+                    if (combined.replace(/\n/g, '\r\n').length > 255) {
+
+                        event.preventDefault();
+
+                        showAddressError(
+                            'The shipping address is too long. ' +
+                            'Please shorten it to 255 characters total.'
+                        );
+
+                        return;
+                    }
+
+                    addressError.hidden = true;
+                    hiddenAddress.value = combined;
+                }
 
                 const button =
                     document.getElementById('place-order-button');
